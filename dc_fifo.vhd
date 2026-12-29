@@ -204,9 +204,9 @@ begin
 		DATA_OUT <= fifo(to_integer(unsigned(read_addr)));
 	end generate async_data_out;
 	
-	-- FULL uses the synchronized read pointer. EMPTY intentionally retains
-	-- the legacy read_addr + 1 convention used by existing consumers.
-   temp_adder_out <= rd_write_addr - read_addr + std_logic_vector(TO_UNSIGNED(reserve, log2_FIFO_DEPTH));
+	-- FULL is evaluated in WCLK using the local write pointer and the
+	-- synchronized read pointer. EMPTY is evaluated in RCLK.
+   temp_adder_out <= write_addr - wr_read_addr + std_logic_vector(TO_UNSIGNED(reserve, log2_FIFO_DEPTH));
    async_full <= temp_adder_out(log2_FIFO_DEPTH-1);
 	FULL <= async_full;
 	
